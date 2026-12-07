@@ -71,8 +71,6 @@ flowchart TD
 │   └── test_model.py         # Pytest test suite covering models, rollout, and losses
 ├── data/
 │   └── sample/               # Synthetic specimen samples for offline testing (no private data)
-├── docs/
-│   └── CrossVIT.pdf          # Reference research paper (Chen et al., ICCV 2021)
 ├── generate_mock_data.py     # CLI utility to generate procedural mock botanical datasets
 ├── import_public_dataset.py  # Ingestion utility for public datasets (Kaggle, GBIF, PlantVillage)
 ├── requirements.txt          # Python dependencies
@@ -121,10 +119,13 @@ jupyter lab notebooks/crossvit_botanical_vision.ipynb
 
 ---
 
-## 📊 Summary of Findings
+## 📊 Status & Limits
 
-- **Multi-Scale Advantage:** Dual-branch CrossViT ($12/16$) achieves higher classification accuracy compared to single-scale ViT baselines by preserving both fine texture and broad topology.
-- **Attention Regularization:** Constraining cross-attention via the IoU loss term successfully prevents the transformer from latching onto collection stamps and handwritten mounting labels, aligning attention maps with actual botanical structures.
+- Implemented: CrossViT dual-branch model, Attention Rollout, attention/plant-mask IoU and the IoU-regularised loss, with unit tests on synthetic data.
+- **No trained results are published in this repository** (the notebook is committed without outputs), so it makes no accuracy claim. The expected benefits below are hypotheses to test, not results:
+  - multi-scale patches (12/16) should keep both fine texture and overall shape;
+  - the IoU term should push attention away from stamps and handwritten labels, towards plant tissue.
+- Reference paper: Chen, Fan, Panda, *CrossViT: Cross-Attention Multi-Scale Vision Transformer for Image Classification*, ICCV 2021, [arXiv:2103.14899](https://arxiv.org/abs/2103.14899).
 
 ---
 
